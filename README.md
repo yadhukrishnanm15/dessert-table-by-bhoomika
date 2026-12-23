@@ -1,6 +1,6 @@
 # The Dessert Table by Bhoomika
 
-A mobile-first, static digital bakery menu that works by opening `index.html` directly and can be published through GitHub Pages. It includes 12 product cards across three categories, selectable tiramisu and cupcake options, automatic image fallbacks, WhatsApp enquiries, sharing, and a print-friendly A4 menu.
+A mobile-first, static digital bakery menu that works by opening `index.html` directly and can be published through GitHub Pages. It includes 12 product cards across three categories (plus a seasonal Christmas Collection), selectable tiramisu and cupcake options, automatic image fallbacks, WhatsApp enquiries, sharing, and a print-friendly A4 menu.
 
 ## Project files
 
@@ -109,6 +109,27 @@ Each card uses `data-general-whatsapp` and a hamper-specific
 `WHATSAPP_NUMBER` remain the single enquiry configuration.
 The customisation copy and message are in `index.html` under
 `hamper-customisation`. Enquiries ask for prices and availability directly.
+
+## Christmas campaign
+
+The Christmas Collection sits between the regular menu and Diwali Hampers.
+It uses the same section layout as the hampers and includes two Classic
+Christmas Cakes, with and without alcohol, in 300 g and 500 g. The seasonal
+banner and the Browse link both point to `#christmas-collection`.
+
+All of it is controlled by `CHRISTMAS_CAMPAIGN` near the top of `script.js`:
+
+- `enabled` — set to `false` after the season to hide the section, Browse link,
+  and announcement banner together.
+- `showAnnouncement` — turn off the banner without hiding the collection.
+
+While the Christmas announcement is shown, the Diwali banner gives way to it;
+the Diwali hamper section is still governed by `DIWALI_SEASON_ENABLED`.
+Product prices, sizes, and copy live in the `products` array (the two
+`christmas-cake-*` entries). The photograph is
+`assets/images/products/classic-christmas-cake.jpg` with WebP variants in
+`assets/images/products/optimized/`. The PDF menu page lives in
+`menu/catalogue.html` (page 02).
 
 ## Brand story and customer testimonials
 

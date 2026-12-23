@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Dessert Table by Bhoomika — Menu</title>
+  <style>
+    @font-face { font-family: "Bodoni Moda"; src: url("../assets/fonts/bodoni-moda-latin.woff2") format("woff2"); font-weight: 400 600; }
+    @font-face { font-family: "Manrope"; src: url("../assets/fonts/manrope-latin.woff2") format("woff2"); font-weight: 400 700; }
+    @font-face { font-family: "Allura"; src: url("../assets/fonts/allura-latin.woff2") format("woff2"); }
+    :root { --cream:#fff9f3; --navy:#0b2847; --gold:#b6812c; --muted:#6d5b52; --paper:#fffdfa; --line:rgba(11,40,71,.16); --green:#426148; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #dedbd7; color: var(--navy); font-family: "Manrope", sans-serif; }
+    body { font-size: 9.2pt; line-height: 1.5; }
+    a { color: inherit; text-decoration: none; }
+    .page { position: relative; width: 210mm; height: 297mm; margin: 0 auto 8mm; overflow: hidden; background: var(--cream); page-break-after: always; break-after: page; }
+    .page:last-child { page-break-after: auto; break-after: auto; }
+    .page-inner { height: 100%; padding: 16mm 15mm 14mm; }
+    .top-rule { position: absolute; inset: 0 0 auto; height: 4mm; background: var(--navy); }
+    .folio { position: absolute; right: 15mm; bottom: 7mm; color: var(--muted); font-size: 7pt; letter-spacing: .12em; }
+    .mini-brand { display: flex; align-items: baseline; justify-content: space-between; padding-bottom: 4mm; border-bottom: .4mm solid var(--gold); }
+    .mini-brand strong { font: 600 12pt/1 "Bodoni Moda", serif; text-transform: uppercase; letter-spacing: .08em; }
+    .mini-brand span { color: var(--gold); font-family: "Allura", cursive; font-size: 13pt; }
+    .section-kicker { margin: 8mm 0 1mm; color: var(--gold); font-size: 7.5pt; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
+    h2 { margin-bottom: 2mm; font: 400 30pt/1.05 "Bodoni Moda", serif; }
+    .section-note { max-width: 120mm; margin-bottom: 7mm; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6mm; }
+    .card { min-height: 105mm; display: grid; grid-template-rows: 46mm 1fr; overflow: hidden; border: .3mm solid var(--line); background: var(--paper); break-inside: avoid; }
+    .card img { width: 100%; height: 46mm; object-fit: cover; }
+    .card.tiramisu img { object-position: center; }
+    .card-body { position: relative; display: flex; flex-direction: column; padding: 5mm; }
+    .badge { position: absolute; right: 4mm; top: -42mm; padding: 1.5mm 2.5mm; background: var(--navy); color: white; font-size: 6.3pt; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .badge.gold { background: var(--gold); color: var(--navy); }
+    .product-name { margin: 0 0 2mm; padding-right: 14mm; font: 600 14pt/1.12 "Bodoni Moda", serif; }
+    .description { margin-bottom: 3mm; color: var(--muted); font-size: 8pt; line-height: 1.45; }
+    .eggless { margin: 0 0 3mm; color: var(--green); font-size: 7pt; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .product-bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 4mm; margin-top: auto; padding-top: 3mm; border-top: .3mm solid var(--line); }
+    .size { color: var(--muted); font-size: 7.5pt; }
+    .price { white-space: nowrap; font: 600 13pt/1 "Bodoni Moda", serif; }
+    .variants { width: 100%; margin-top: auto; border-collapse: collapse; }
+    .variants td { padding: 2mm 0; border-top: .3mm solid var(--line); font-size: 7.6pt; }
+    .variants td:last-child { text-align: right; font: 600 10pt/1 "Bodoni Moda", serif; }
+    .cover { background: var(--navy); color: var(--cream); }
+    .cover::after { content:""; position:absolute; inset: 9mm; border: .35mm solid rgba(182,129,44,.8); pointer-events:none; }
+    .cover-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .38; filter: saturate(.85) contrast(1.05); }
+    .cover-overlay { position: absolute; inset: 0; background: linear-gradient(180deg,rgba(11,40,71,.25),rgba(11,40,71,.92) 74%); }
+    .cover-content { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 26mm 18mm 24mm; text-align: center; }
+    .emblem { width: 160mm; padding: 15mm 10mm 13mm; border: 1mm solid var(--cream); border-radius: 50%; box-shadow: 0 0 0 .35mm var(--gold), inset 0 0 0 .35mm var(--gold); }
+    .emblem .the { display:block; font: 500 15pt/1 "Bodoni Moda",serif; letter-spacing:.25em; text-transform:uppercase; }
+    .emblem h1 { margin: 2mm 0 0; font: 600 37pt/.95 "Bodoni Moda",serif; letter-spacing:.05em; text-transform:uppercase; }
+    .emblem .by { display:inline-block; padding: 0 6mm; color:#e0b86f; font: 400 25pt/1 "Allura",cursive; }
+    .cover .tagline { margin: 9mm 0 4mm; font-size: 9pt; font-weight: 700; letter-spacing: .06em; }
+    .cover .edition { color: #e0b86f; font-size: 7.5pt; letter-spacing: .2em; text-transform: uppercase; }
+    .cover-links { display:flex; gap: 7mm; margin-top: 10mm; font-size: 8pt; }
+    .cover-links a { padding-bottom: 1mm; border-bottom: .3mm solid var(--gold); }
+    .hamper-grid { display: grid; gap: 5mm; }
+    .hamper { display: grid; grid-template-columns: 58mm 1fr; min-height: 56mm; overflow: hidden; border: .3mm solid var(--line); background: var(--paper); }
+    .hamper img { width: 58mm; height: 100%; object-fit: cover; }
+    .hamper-copy { padding: 4mm 5mm; }
+    .hamper-type { margin-bottom: .5mm; color: var(--gold); font-size: 6.5pt; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    .hamper h3 { margin-bottom: .5mm; font: 600 15pt/1.1 "Bodoni Moda",serif; }
+    .hamper-tagline { margin-bottom: 2mm; color: var(--muted); font-size: 7.5pt; font-style: italic; }
+    .inclusions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .7mm 5mm; margin: 0; padding: 0; list-style: none; font-size: 7pt; }
+    .inclusions li::before { content:"•"; margin-right: 1.5mm; color:var(--gold); }
+    .order-panel { margin-top: 6mm; padding: 5mm 6mm; background: var(--navy); color: var(--cream); }
+    .order-panel h3 { margin-bottom: 2mm; font: 400 16pt/1.1 "Bodoni Moda",serif; }
+    .order-panel p { margin-bottom: 3mm; font-size: 7.8pt; }
+    .order-links { display: flex; flex-wrap: wrap; gap: 2mm 7mm; color: #e0b86f; font-weight: 700; }
+    .fine-print { display:grid; grid-template-columns:1fr 1fr; gap: 5mm; margin-top: 5mm; color:var(--muted); font-size:6.6pt; }
+    .fine-print p { margin:0; }
+    .hamper-page .section-kicker { margin-top: 6mm; }
+    .hamper-page .section-note { margin-bottom: 4mm; }
+    .hamper-page .hamper-grid { gap: 3mm; }
+    .hamper-page .hamper { grid-template-columns: 48mm 1fr; min-height: 44mm; }
+    .hamper-page .hamper img { width: 48mm; }
+    .hamper-page .hamper-copy { padding: 2.5mm 4mm; }
+    .hamper-page .hamper h3 { font-size: 13pt; }
+    .hamper-page .hamper-tagline { margin-bottom: 1mm; font-size: 6.7pt; }
+    .hamper-page .inclusions { gap: .4mm 4mm; font-size: 6.2pt; }
+    .hamper-page .order-panel { margin-top: 4mm; padding: 3.5mm 5mm; }
+    .hamper-page .order-panel h3 { margin-bottom: 1mm; font-size: 14pt; }
+    .hamper-page .order-panel p { margin-bottom: 2mm; font-size: 7pt; }
+    .hamper-page .order-links { font-size: 6.5pt; }
+    .hamper-page .fine-print { margin-top: 3mm; font-size: 5.8pt; line-height: 1.4; }
+    .christmas-page .section-tagline { margin: 0 0 3mm; color: var(--gold); font: 400 21pt/1.05 "Allura", cursive; }
+    .christmas-page .section-note { max-width: 150mm; margin-bottom: 1.5mm; }
+    .christmas-page .section-note.strong { margin-bottom: 6mm; color: var(--navy); font-weight: 700; }
+    .christmas-page .card { min-height: 128mm; grid-template-rows: 58mm 1fr; }
+    .christmas-page .card img { height: 58mm; object-position: center 55%; }
+    .christmas-page .card .badge { top: -54mm; }
+    .christmas-page .badge.wine { background: #812f39; color: white; }
+    .christmas-page .badge.cream { background: var(--cream); color: var(--navy); }
+    .christmas-page .allergen { margin-bottom: 3mm; color: var(--navy); font-size: 7.2pt; font-weight: 700; }
+    .christmas-page .order-panel { margin-top: 7mm; }
+    @page { size: A4 portrait; margin: 0; }
+    @media print { html,body { background: none; } .page { margin: 0; } }
+  </style>
+</head>
+<body>
+  <section class="page cover">
+    <img class="cover-photo" src="images/tiramisu.jpg" alt="">
+    <div class="cover-overlay"></div>
+    <div class="cover-content">
+      <div class="emblem"><span class="the">The</span><h1>Dessert Table</h1><span class="by">by Bhoomika</span></div>
+      <p class="tagline">Crafted with Love. Shared with Joy. Remembered Forever.</p>
+      <p class="edition">Handcrafted bakery menu</p>
+      <div class="cover-links"><a href="https://thedesserttablebybhoomika.com/">Visit our website</a><a href="https://wa.me/919871116462">Order on WhatsApp</a></div>
+    </div>
+  </section>
+
+  <section class="page christmas-page"><div class="top-rule"></div><div class="page-inner">
+    <header class="mini-brand"><strong>The Dessert Table</strong><span>by Bhoomika</span></header>
+    <h2 style="margin-top:9mm">The Christmas Collection</h2>
+    <p class="section-tagline">A little Christmas magic, baked with love.</p>
+    <p class="section-note">Celebrate the most wonderful time of the year with our lovingly handcrafted Christmas cakes. Filled with rich festive flavours, dried fruits and walnuts, our Christmas bakes are made for joyful gatherings, thoughtful gifting and creating sweet memories with the people you love.</p>
+    <p class="section-note strong">Available in both alcoholic and non-alcoholic versions.</p>
+    <div class="grid">
+      <article class="card"><img src="images/christmas-cake.jpg" alt="Classic Christmas Cake with walnuts and dried fruits"><div class="card-body"><span class="badge wine">Contains alcohol</span><h3 class="product-name">Classic Christmas Cake (with alcohol)</h3><p class="description">A rich, traditional Christmas cake filled with dried fruits and walnuts, brought together with the warmth of alcohol for a delightfully festive indulgence. Perfect for Christmas celebrations, thoughtful gifting and sharing special moments with loved ones.</p><p class="allergen">Contains walnuts. Please ask about dietary preferences.</p><table class="variants"><tr><td>300 g</td><td>₹550</td></tr><tr><td>500 g</td><td>₹900</td></tr></table></div></article>
+      <article class="card"><img src="images/christmas-cake.jpg" alt="Classic Christmas Cake with walnuts and dried fruits"><div class="card-body"><span class="badge cream">Without alcohol</span><h3 class="product-name">Classic Christmas Cake (without alcohol)</h3><p class="description">A comforting Christmas classic filled with dried fruits and walnuts, lovingly handcrafted without alcohol. Rich in flavour and festive warmth, it is a delightful addition to family celebrations, Christmas gatherings and thoughtful seasonal gifts.</p><p class="allergen">Contains walnuts. Please ask about dietary preferences.</p><table class="variants"><tr><td>300 g</td><td>₹500</td></tr><tr><td>500 g</td><td>₹850</td></tr></table></div></article>
+    </div>
+    <section class="order-panel"><h3>Freshly baked to order. Made with love.</h3><p>Please place your Christmas order at least 2 days before your preferred delivery date. Message Bhoomika on WhatsApp to confirm availability and delivery details.</p><div class="order-links"><a href="https://wa.me/919871116462">WhatsApp: +91 98711 16462</a><a href="https://thedesserttablebybhoomika.com/#christmas-collection">thedesserttablebybhoomika.com</a></div></section>
+  </div><span class="folio">02 / 06</span></section>
+
+  <section class="page"><div class="top-rule"></div><div class="page-inner">
+    <header class="mini-brand"><strong>The Dessert Table</strong><span>by Bhoomika</span></header>
+    <p class="section-kicker">Slow afternoons & thoughtful gifts</p><h2>Signature Tea Cakes</h2><p class="section-note">Handcrafted in small batches and baked to order. All tea cakes are available eggless.</p>
+    <div class="grid">
+      <article class="card"><img src="images/coffee-walnut.jpg" alt="Coffee Walnut Indulgence Tea Cake"><div class="card-body"><span class="badge">Customer Favorite</span><h3 class="product-name">Coffee Walnut Indulgence Tea Cake</h3><p class="description">A comforting coffee-infused tea cake balanced with the rich texture and flavor of walnuts.</p><p class="eggless">Eggless · Contains walnuts</p><div class="product-bottom"><span class="size">500 g</span><span class="price">₹600</span></div></div></article>
+      <article class="card"><img src="images/banana.jpg" alt="Chocolate Chip Banana Tea Cake"><div class="card-body"><span class="badge">Customer Favorite</span><h3 class="product-name">Chocolate Chip Banana Tea Cake</h3><p class="description">A moist banana loaf studded with chocolate chips for a comforting, feel-good favourite.</p><p class="eggless">Eggless</p><div class="product-bottom"><span class="size">500 g</span><span class="price">₹750</span></div></div></article>
+      <article class="card"><img src="images/lemon-loaf.jpg" alt="Lemon Loaf Tea Cake"><div class="card-body"><h3 class="product-name">Lemon Loaf Tea Cake</h3><p class="description">A tender loaf with fresh lemon notes and a bright, gently zesty finish.</p><p class="eggless">Eggless</p><div class="product-bottom"><span class="size">500 g</span><span class="price">₹600</span></div></div></article>
+      <article class="card"><img src="images/ruby-chocolate.jpg" alt="Ruby Velvet Chocolate Tea Cake"><div class="card-body"><h3 class="product-name">Ruby Velvet Chocolate Tea Cake</h3><p class="description">A tender chocolate tea cake with ruby chocolate callets and their delicate berry-like notes.</p><p class="eggless">Eggless</p><div class="product-bottom"><span class="size">400 g</span><span class="price">₹600</span></div></div></article>
+    </div>
+  </div><span class="folio">03 / 06</span></section>
+
+  <section class="page"><div class="top-rule"></div><div class="page-inner">
+    <header class="mini-brand"><strong>The Dessert Table</strong><span>by Bhoomika</span></header>
+    <p class="section-kicker">Festive favourites & familiar comforts</p><h2>Signature Tea Cakes</h2><p class="section-note">Thoughtful bakes for gifting, sharing, and everyday celebrations. All tea cakes are available eggless.</p>
+    <div class="grid">
+      <article class="card"><img src="images/motichoor.jpg" alt="Motichoor Celebration Tea Cake"><div class="card-body"><span class="badge gold">Chef's Special</span><h3 class="product-name">Motichoor Celebration Tea Cake</h3><p class="description">A festive fusion tea cake inspired by the familiar flavor and warmth of motichoor ladoo.</p><p class="eggless">Eggless</p><div class="product-bottom"><span class="size">500 g</span><span class="price">₹800</span></div></div></article>
+      <article class="card"><img src="images/gulab-jamun.jpg" alt="Gulab Jamun Fusion Tea Cake"><div class="card-body"><h3 class="product-name">Gulab Jamun Fusion Tea Cake</h3><p class="description">A modern fusion tea cake inspired by the rich and comforting flavors of gulab jamun.</p><p class="eggless">Eggless</p><div class="product-bottom"><span class="size">300 g</span><span class="price">₹500</span></div></div></article>
+      <article class="card"><img src="images/marble.jpg" alt="Marble Swirl Tea Cake"><div class="card-body"><span class="badge gold">Must Try</span><h3 class="product-name">Marble Swirl Tea Cake</h3><p class="description">A soft tea cake with a classic swirl of chocolate through its golden crumb.</p><p class="eggless">Eggless</p><div class="product-bottom"><span class="size">500 g</span><span class="price">₹650</span></div></div></article>
+      <article class="card"><img src="images/chocolate-chip.jpg" alt="Chocolate Chip Butter Tea Cake"><div class="card-body"><span class="badge gold">Must Try</span><h3 class="product-name">Chocolate Chip Butter Tea Cake</h3><p class="description">A buttery, golden tea cake generously dotted with chocolate chips.</p><p class="eggless">Eggless</p><div class="product-bottom"><span class="size">500 g</span><span class="price">₹650</span></div></div></article>
+    </div>
+  </div><span class="folio">04 / 06</span></section>
+
+  <section class="page"><div class="top-rule"></div><div class="page-inner">
+    <header class="mini-brand"><strong>The Dessert Table</strong><span>by Bhoomika</span></header>
+    <p class="section-kicker">Layered, chilled & celebration-ready</p><h2>Desserts & Cupcakes</h2><p class="section-note">Made for sharing, gifting, and dessert tables. Cupcakes are available eggless; please ask about other dietary preferences.</p>
+    <div class="grid">
+      <article class="card tiramisu"><img src="images/tiramisu.jpg" alt="Classic Tiramisu Tub"><div class="card-body"><span class="badge">Customer Favorite</span><h3 class="product-name">Classic Tiramisu Tub</h3><p class="description">Coffee-soaked layers and velvety cream finished with a delicate cocoa dusting. Choose your preferred version below.</p><table class="variants"><tr><td>Without alcohol · 200 g</td><td>₹350</td></tr><tr><td>With alcohol · 200 g</td><td>₹375</td></tr></table></div></article>
+      <article class="card"><img src="images/blueberry-cupcakes.jpg" alt="Wild Blueberry Velvet Cupcakes"><div class="card-body"><h3 class="product-name">Wild Blueberry Velvet Cupcakes</h3><p class="description">Soft, elegant cupcakes with bright blueberry notes and a smooth, celebration-ready finish.</p><p class="eggless">Eggless</p><table class="variants"><tr><td>Regular · 6 cupcakes</td><td>₹900</td></tr><tr><td>Mini · 6 cupcakes</td><td>₹600</td></tr></table></div></article>
+      <article class="card"><img src="images/chocolate-cupcakes.jpg" alt="Chocolate Cupcakes"><div class="card-body"><h3 class="product-name">Chocolate Cupcakes</h3><p class="description">Rich chocolate cupcakes for a classic, cocoa-filled treat.</p><p class="eggless">Eggless</p><table class="variants"><tr><td>Regular · 6 cupcakes</td><td>₹800</td></tr><tr><td>Mini · 6 cupcakes</td><td>₹650</td></tr></table></div></article>
+      <article class="card"><img src="images/vanilla-cupcakes.jpg" alt="Classic Vanilla Bean Cupcakes"><div class="card-body"><h3 class="product-name">Classic Vanilla Bean Cupcakes</h3><p class="description">Delicate vanilla cupcakes with a timeless flavor and an elegant finish for every occasion.</p><p class="eggless">Eggless</p><table class="variants"><tr><td>Regular · 6 cupcakes</td><td>₹700</td></tr><tr><td>Mini · 6 cupcakes</td><td>₹500</td></tr></table></div></article>
+    </div>
+  </div><span class="folio">05 / 06</span></section>
+
+  <section class="page hamper-page"><div class="top-rule"></div><div class="page-inner">
+    <header class="mini-brand"><strong>The Dessert Table</strong><span>by Bhoomika</span></header>
+    <p class="section-kicker">Diwali gifting, made personal</p><h2>Diwali Hampers</h2><p class="section-note">Thoughtfully curated, lovingly handcrafted, and made for sharing the joy of Diwali. Customise your hamper by mixing and matching favourite treats and tea cakes.</p>
+    <div class="hamper-grid">
+      <article class="hamper"><img src="images/diwali-mithaas.jpg" alt="Diwali Mithaas hamper"><div class="hamper-copy"><p class="hamper-type">Our Classic Hamper</p><h3>Diwali Mithaas</h3><p class="hamper-tagline">Chhoti Chhoti Khushiyan, Badi Roshniyan</p><ul class="inclusions"><li>Chocolate Chip Butter Tea Cake</li><li>Rajgira Cookies</li><li>Herb Millet & Peanut Crunch</li><li>A small Diwali gift</li></ul></div></article>
+      <article class="hamper"><img src="images/diwali-parampara.jpg" alt="Diwali Parampara hamper"><div class="hamper-copy"><p class="hamper-type">Our Signature Hamper</p><h3>Diwali Parampara</h3><p class="hamper-tagline">Traditional Treats for Brighter Bonds</p><ul class="inclusions"><li>Chocolate Chip Butter Tea Cake</li><li>Chocolate Pista Barfi & Rose Dryfruit Ladoos</li><li>Rajgira Cookies</li><li>Herb Millet & Peanut Crunch</li><li>A small Diwali gift</li></ul></div></article>
+      <article class="hamper"><img src="images/diwali-utsav.jpg" alt="Diwali Utsav hamper"><div class="hamper-copy"><p class="hamper-type">Our Premium Hamper</p><h3>Diwali Utsav</h3><p class="hamper-tagline">Bigger Celebrations, Happier Together</p><ul class="inclusions"><li>Chocolate Chip Butter Tea Cake</li><li>Herb Millet & Peanut Crunch</li><li>Rajgira Cookies</li><li>Kunafa Dates</li><li>Rose Dryfruit Ladoos</li><li>Two Motichoor Mini Tea Cakes</li><li>A special surprise Diwali gift</li></ul></div></article>
+    </div>
+    <section class="order-panel"><h3>Freshly baked, just for you</h3><p>Every order is handcrafted fresh in small batches. Please place yours at least 2 days before your preferred delivery date. Message Bhoomika directly for availability, custom orders, delivery, and payment details.</p><div class="order-links"><a href="https://wa.me/919871116462">WhatsApp: +91 98711 16462</a><a href="https://thedesserttablebybhoomika.com/">thedesserttablebybhoomika.com</a><span>Delhi NCR</span></div></section>
+    <div class="fine-print"><p>Products are handcrafted in small batches and are subject to availability. Product appearance may vary slightly because each item is handmade. Prices may change based on ingredient availability and customization requirements.</p><p>Please share allergies and dietary requirements before ordering. Products may be prepared in a kitchen that handles common allergens. Final confirmation, availability, delivery, and payment details are shared directly.</p></div>
+  </div><span class="folio">06 / 06</span></section>
+</body>
+</html>

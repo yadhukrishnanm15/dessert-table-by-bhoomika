@@ -71,7 +71,7 @@ a { color: inherit; text-underline-offset: 0.25em; }
 .button-secondary { background: transparent; color: var(--espresso); }
 .button-small { min-height: 2.6rem !important; padding: .5rem .8rem !important; }
 
-[data-diwali-season][hidden] { display: none !important; }
+[data-diwali-season][hidden], [data-diwali-banner][hidden], [data-christmas-announcement][hidden], [data-christmas-collection][hidden] { display: none !important; }
 .seasonal-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .4rem 1.5rem; min-height: 3.25rem; padding: .75rem 1rem; border-bottom: 1px solid var(--gold); background: var(--espresso); color: var(--cream); font-size: .8rem; line-height: 1.5; text-align: center; text-decoration: none; }
 .seasonal-banner-copy { display: flex; flex-wrap: wrap; justify-content: center; gap: .15rem .5rem; }
 .seasonal-banner-action { display: inline-flex; align-items: center; gap: .4rem; font-weight: 700; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: .3em; }
@@ -181,7 +181,9 @@ h2 { margin: 0; font: 400 clamp(2.1rem, 7vw, 4.2rem)/1.04 var(--font-display); l
 .category-heading span { color: var(--rose-dark); font-size: .72rem; font-weight: 700; }
 .product-grid { display: grid; gap: 1rem; }
 
-.diwali-hampers { border-top: 1px solid var(--gold); }
+.product-allergen { margin: 0 0 .75rem; color: var(--espresso); font-size: .68rem; font-weight: 600; line-height: 1.45; }
+
+.christmas-collection, .diwali-hampers { border-top: 1px solid var(--gold); scroll-margin-top: 9rem; }
 .hamper-intro { max-width: 46rem; margin: 0 auto 2.5rem; text-align: center; }
 .hamper-intro > p { color: var(--muted); font-size: .9rem; }
 .hamper-intro .hamper-introduction { margin: 1.25rem 0 .75rem; color: var(--espresso); font-size: 1rem; }
@@ -198,6 +200,11 @@ h2 { margin: 0; font: 400 clamp(2.1rem, 7vw, 4.2rem)/1.04 var(--font-display); l
 .hamper-body li + li { margin-top: .35rem; }
 .hamper-body li::marker { color: var(--rose-dark); }
 .hamper-body .button { width: 100%; margin-top: auto; }
+.christmas-grid { max-width: 58rem; margin-inline: auto; }
+.christmas-grid .product-card { box-shadow: none; --product-image-scale: 1; }
+.christmas-grid .product-title { font-size: clamp(1.5rem, 3vw, 2rem); }
+.christmas-grid .product-description { display: block; margin-block: .75rem 1rem; font-size: .85rem; line-height: 1.55; }
+.christmas-grid .product-action { margin-top: .75rem; }
 .hamper-customisation { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 2rem; margin-top: 3rem; padding: clamp(1.5rem, 4vw, 2.5rem); background: var(--beige); border-top: 1px solid var(--gold); }
 .hamper-customisation > div { flex: 1 1 25rem; }
 .hamper-customisation h3 { margin: 0; font: 400 clamp(1.8rem, 4vw, 2.5rem)/1.15 var(--font-display); }
@@ -292,6 +299,7 @@ blockquote { margin: 1.5rem 0; max-width: 52rem; color: var(--muted); font-size:
   .primary-nav a:not(.button), .text-action { min-height: 2.5rem; padding: .4rem; }
   .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .hamper-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+  .christmas-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .section-shell { padding-block: 7rem; }
   .founder-note, .contact { padding-block: 7rem; }
 }
@@ -310,6 +318,8 @@ blockquote { margin: 1.5rem 0; max-width: 52rem; color: var(--muted); font-size:
   * { box-shadow: none !important; }
   body { background: #fff; color: #000; font-size: 9pt; }
   .announcement, .seasonal-banner, .site-header, .hero, .brand-intro, .featured, .category-nav, .ordering, .founder-note, .contact, .site-footer, .product-action, .product-image, .badge, .brand-ticker, .testimonial-featured, .testimonials, .whatsapp-float { display: none !important; }
+  .product-variants, .product-allergen { grid-column: 1; }
+  .product-variants legend { display: none; }
   .print-header { display: grid; gap: 2mm; margin-bottom: 8mm; padding-bottom: 5mm; border-bottom: .5pt solid #777; text-align: center; }
   .print-header strong { font: 18pt var(--font-display); }
   .section-shell { width: 100%; padding: 0; }
@@ -322,7 +332,7 @@ blockquote { margin: 1.5rem 0; max-width: 52rem; color: var(--muted); font-size:
   .product-grid { display: block; }
   .product-card { display: block; margin-bottom: 3mm; border: 0; border-radius: 0; break-inside: avoid; }
   .product-card.is-unavailable { display: none; }
-  .diwali-hampers { margin-top: 7mm; border-top: .5pt solid #777; }
+  .christmas-collection, .diwali-hampers { margin-top: 7mm; border-top: .5pt solid #777; }
   .hamper-intro { margin-bottom: 5mm; }
   .hamper-intro h2 { font-size: 18pt; }
   .hamper-grid { display: block; }
@@ -335,6 +345,8 @@ blockquote { margin: 1.5rem 0; max-width: 52rem; color: var(--muted); font-size:
   .product-title, .product-description { grid-column: 1; }
   .product-title { font-size: 10.5pt; }
   .product-description { margin: 0; font-size: 8pt; }
+  .christmas-grid .product-title { font-size: 14pt; }
+  .christmas-grid .product-description { margin-block: 0; font-size: 8pt; }
   .product-meta { grid-column: 2; grid-row: 1 / 3; display: grid; align-content: start; justify-items: end; padding: 0; border: 0; }
   .product-labels { display: none; }
   .information { display: block; margin-top: 7mm; break-before: page; }

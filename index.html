@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -19,8 +19,8 @@
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/bodoni-moda-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261029b">
-  <script src="script.js?v=20261029c" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261223b">
+  <script src="script.js?v=20261223c" defer></script>
 </head>
 <body>
   <!--
@@ -52,7 +52,11 @@
   </header>
 
   <main id="main-content">
-    <a class="seasonal-banner" href="#diwali-hampers" data-diwali-season hidden>
+    <a class="seasonal-banner" href="#christmas-collection" data-christmas-announcement hidden>
+      <span class="seasonal-banner-copy"><strong>Christmas cakes are here!</strong><span>Handcrafted festive favourites starting at ₹500.</span></span>
+      <span class="seasonal-banner-action">View Christmas Collection <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
+    </a>
+    <a class="seasonal-banner" href="#diwali-hampers" data-diwali-season data-diwali-banner hidden>
       <span class="seasonal-banner-copy"><strong>Diwali gifting, made personal.</strong><span>Explore our handcrafted hampers.</span></span>
       <span class="seasonal-banner-action">View Diwali Hampers <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
     </a>
@@ -75,7 +79,7 @@
       <div class="ticker-window">
         <div class="ticker-track" data-ticker-track>
           <ul class="ticker-sequence">
-            <li><svg class="ticker-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14l-2 9H7Z M5 12a3 3 0 0 1 1-5 4 4 0 0 1 8-2 3 3 0 0 1 4 2 3 3 0 0 1 1 5 M10 16v2 M14 16v2"/></svg>Eggless bakes</li>
+            <li><svg class="ticker-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14l-2 9H7Z M5 12a3 3 0 0 1 1-5 4 4 0 0 1 8-2 3 3 0 0 1 4 2 3 3 0 0 1 1 5 M10 16v2 M14 16v2"/></svg>Eggless options</li>
             <li><svg class="ticker-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 13h16v8H4Z M3 13h18 M8 9c-3-2 2-3 0-6 M12 9c-3-2 2-3 0-6 M16 9c-3-2 2-3 0-6 M8 17h8"/></svg>Freshly baked</li>
             <li><svg class="ticker-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m4 20 6-6 M10 14c-5-5 3-12 8-10 2 5-5 13-8 10Z M10 14c-1-4 4-9 8-10 M10 14c4 1 9-4 8-10"/></svg>Premium ingredients</li>
             <li><svg class="ticker-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4 M17 3v4 M3 10h18 m5 5 3 3 5-5"/></svg>Baked to order</li>
@@ -105,6 +109,7 @@
         <a href="#signature-tea-cakes">Signature Tea Cakes</a>
         <a href="#signature-desserts">Signature Desserts</a>
         <a href="#cupcake-collection">Cupcake Collection</a>
+        <a href="#christmas-collection" data-christmas-collection hidden>Christmas Collection</a>
         <a href="#diwali-hampers" data-diwali-season hidden>Diwali Hampers</a>
       </div>
     </nav>
@@ -125,6 +130,17 @@
         </div>
       </div>
       <div data-menu-sections></div>
+    </section>
+
+    <section class="christmas-collection section-shell" id="christmas-collection" aria-labelledby="christmas-title" data-christmas-collection hidden>
+      <div class="hamper-intro">
+        <h2 id="christmas-title" tabindex="-1">Christmas Collection</h2>
+        <p class="hamper-introduction">A little Christmas magic, baked with love.</p>
+        <p>Celebrate the most wonderful time of the year with our lovingly handcrafted Christmas cakes. Filled with rich festive flavours, dried fruits and walnuts, our Christmas bakes are made for joyful gatherings, thoughtful gifting and creating sweet memories with the people you love.</p>
+        <p>Available in both alcoholic and non-alcoholic versions.</p>
+        <p>Freshly baked to order. Please pre-order at least 2 days ahead.</p>
+      </div>
+      <div class="hamper-grid christmas-grid" data-christmas-grid></div>
     </section>
 
     <section class="diwali-hampers section-shell" id="diwali-hampers" aria-labelledby="diwali-title" data-diwali-season hidden>
@@ -167,11 +183,11 @@
       </div>
       <ul>
         <li>Products are handcrafted in small batches and are subject to availability.</li>
-        <li>Prices may change based on ingredient availability and customization requirements.</li>
+        <li>Prices may change based on ingredient availability and customisation requirements.</li>
         <li>Product appearance may vary slightly because each item is handmade.</li>
         <li>Please share allergies and dietary requirements before placing an order.</li>
         <li>Products may be prepared in a kitchen that handles common allergens.</li>
-        <li>Items containing alcohol are labeled clearly.</li>
+        <li>Items containing alcohol are clearly labelled.</li>
         <li>Final order confirmation, availability, delivery, and payment details will be shared directly.</li>
       </ul>
     </section>

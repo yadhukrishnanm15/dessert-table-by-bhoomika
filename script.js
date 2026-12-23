@@ -8,6 +8,14 @@ const PRODUCT_IMAGE_VERSION = "20261018c";
 // Set to false after the season to hide all Diwali content and navigation.
 const DIWALI_SEASON_ENABLED = true;
 
+// CHRISTMAS CAMPAIGN SETTINGS
+// After the festive season, set enabled to false to hide the Christmas Collection,
+// its browse link, and the announcement bar together.
+const CHRISTMAS_CAMPAIGN = {
+  enabled: true,
+  showAnnouncement: true
+};
+
 // Attribution is intentionally first-name only. Confirm consent before publishing.
 const testimonials = [
   {
@@ -36,10 +44,11 @@ const testimonials = [
   }
 ];
 
+// showEggless: false keeps the eggless marker off products where it is not confirmed.
 const categories = [
-  { id: "signature-tea-cakes", name: "Signature Tea Cakes", note: "Slow afternoons and thoughtful gifts" },
-  { id: "signature-desserts", name: "Signature Desserts", note: "Layered, chilled and deeply comforting" },
-  { id: "cupcake-collection", name: "Cupcake Collection", note: "Made for sharing, gifting and dessert tables" }
+  { id: "signature-tea-cakes", name: "Signature Tea Cakes", note: "Slow afternoons and thoughtful gifts", showEggless: true },
+  { id: "signature-desserts", name: "Signature Desserts", note: "Layered, chilled and deeply comforting", showEggless: false },
+  { id: "cupcake-collection", name: "Cupcake Collection", note: "Made for sharing, gifting and dessert tables", showEggless: true }
 ];
 
 const diwaliHampers = [
@@ -99,12 +108,60 @@ const diwaliHampers = [
 // 2. Remove: delete its complete object.
 // 3. Change price or name: edit only that object's price or name.
 // 4. New Arrival: set badge: "New Arrival".
-// 5. Customer Favorite: set badge: "Customer Favorite" and featured: true if desired.
+// 5. Customer Favourite: set badge: "Customer Favourite" and featured: true if desired.
 // 6. Unavailable: set available: false; the menu keeps it visible, print hides it.
 // 7. New category: add it to categories and use that id in the product's category field.
 // 8. Real photo: add the named file under assets/images/products; no code change needed.
 // 9. Reorder: change sortOrder; lower numbers appear first.
 const products = [
+  {
+    id: "christmas-cake-with-alcohol",
+    name: "Classic Christmas Cake (with alcohol)",
+    originalName: "Classic Christmas Cake",
+    category: "christmas-collection",
+    description: "A rich, traditional Christmas cake filled with dried fruits and walnuts, brought together with the warmth of alcohol for a delightfully festive indulgence. Perfect for Christmas celebrations, thoughtful gifting and sharing special moments with loved ones.",
+    price: 550,
+    size: "300 g",
+    image: "assets/images/products/classic-christmas-cake.jpg",
+    imageAlt: "Classic Christmas cake studded with walnuts, raisins and candied fruit on a dark plate",
+    variants: [
+      { id: "300g", label: "300 g", size: "300 g", price: 550 },
+      { id: "500g", label: "500 g", size: "500 g", price: 900 }
+    ],
+    enquiry: { product: "Classic Christmas Cake", variant: "With Alcohol" },
+    badge: "Contains alcohol",
+    available: true,
+    dietaryLabels: [],
+    allergenNote: "Contains walnuts. Please ask about dietary preferences.",
+    showAllergenNote: true,
+    containsAlcohol: true,
+    featured: false,
+    sortOrder: 1
+  },
+  {
+    id: "christmas-cake-without-alcohol",
+    name: "Classic Christmas Cake (without alcohol)",
+    originalName: "Classic Christmas Cake",
+    category: "christmas-collection",
+    description: "A comforting Christmas classic filled with dried fruits and walnuts, lovingly handcrafted without alcohol. Rich in flavour and festive warmth, it is a delightful addition to family celebrations, Christmas gatherings and thoughtful seasonal gifts.",
+    price: 500,
+    size: "300 g",
+    image: "assets/images/products/classic-christmas-cake.jpg",
+    imageAlt: "Classic Christmas cake studded with walnuts, raisins and candied fruit on a dark plate",
+    variants: [
+      { id: "300g", label: "300 g", size: "300 g", price: 500 },
+      { id: "500g", label: "500 g", size: "500 g", price: 850 }
+    ],
+    enquiry: { product: "Classic Christmas Cake", variant: "Without Alcohol" },
+    badge: "Without alcohol",
+    available: true,
+    dietaryLabels: ["Without alcohol"],
+    allergenNote: "Contains walnuts. Please ask about dietary preferences.",
+    showAllergenNote: true,
+    containsAlcohol: false,
+    featured: false,
+    sortOrder: 2
+  },
   {
     id: "tiramisu-tub",
     name: "Classic Tiramisu Tub",
@@ -119,7 +176,7 @@ const products = [
       { id: "without-alcohol", label: "Without alcohol", price: 350 },
       { id: "with-alcohol", label: "With alcohol", price: 375 }
     ],
-    badge: "Customer Favorite",
+    badge: "Customer Favourite",
     available: true,
     dietaryLabels: ["Please ask about dietary preferences"],
     allergenNote: "Please share allergies before ordering.",
@@ -154,7 +211,7 @@ const products = [
     name: "Classic Vanilla Bean Cupcakes",
     originalName: "Classic Vanilla Bean Cupcakes",
     category: "cupcake-collection",
-    description: "Delicate vanilla cupcakes with a timeless flavor and an elegant finish for every occasion.",
+    description: "Delicate vanilla cupcakes with a timeless flavour and an elegant finish for every occasion.",
     price: 700,
     size: "6 regular cupcakes",
     image: "assets/images/products/vanilla-cupcakes.jpg",
@@ -198,12 +255,12 @@ const products = [
     name: "Coffee Walnut Indulgence Tea Cake",
     originalName: "Coffee Walnut Indulgence Tea Cake",
     category: "signature-tea-cakes",
-    description: "A comforting coffee-infused tea cake balanced with the rich texture and flavor of walnuts.",
+    description: "A comforting coffee-infused tea cake balanced with the rich texture and flavour of walnuts.",
     price: 600,
     size: "500 g",
     image: "assets/images/products/coffee-walnut-tea-cake.jpg",
     imageAlt: "Coffee Walnut Indulgence Tea Cake",
-    badge: "Customer Favorite",
+    badge: "Customer Favourite",
     available: true,
     dietaryLabels: ["Contains walnuts", "Please ask about dietary preferences"],
     allergenNote: "Contains walnuts. Please share other allergies before ordering.",
@@ -221,7 +278,7 @@ const products = [
     size: "500 g",
     image: "assets/images/products/banana-tea-cake.jpg",
     imageAlt: "Chocolate Chip Banana Tea Cake",
-    badge: "Customer Favorite",
+    badge: "Customer Favourite",
     available: true,
     dietaryLabels: ["Please ask about dietary preferences"],
     allergenNote: "Please share allergies before ordering.",
@@ -270,7 +327,7 @@ const products = [
     name: "Motichoor Celebration Tea Cake",
     originalName: "Motichoor Celebration Tea Cake",
     category: "signature-tea-cakes",
-    description: "A festive fusion tea cake inspired by the familiar flavor and warmth of motichoor ladoo.",
+    description: "A festive fusion tea cake inspired by the familiar flavour and warmth of motichoor ladoo.",
     price: 800,
     size: "500 g",
     image: "assets/images/products/motichoor-tea-cake.jpg",
@@ -288,7 +345,7 @@ const products = [
     name: "Gulab Jamun Fusion Tea Cake",
     originalName: "Gulab Jamun Fusion Tea Cake",
     category: "signature-tea-cakes",
-    description: "A modern fusion tea cake inspired by the rich and comforting flavors of gulab jamun.",
+    description: "A modern fusion tea cake inspired by the rich and comforting flavours of gulab jamun.",
     price: 500,
     size: "300 g",
     image: "assets/images/products/gulab-jamun-tea-cake.jpg",
@@ -432,19 +489,29 @@ function productImageSrcset(image) {
   return [480, 768].map(width => `assets/images/products/optimized/${filename}-${width}.webp?v=${PRODUCT_IMAGE_VERSION} ${width}w`).join(", ");
 }
 
+function categoryFor(product) {
+  return categories.find(category => category.id === product.category);
+}
+
 function productCard(product, featured = false) {
+  const isChristmas = product.category === "christmas-collection";
+  const titleTag = isChristmas ? "h3" : "h4";
+  const imageSizes = isChristmas
+    ? "(min-width: 976px) 452px, (min-width: 672px) calc((100vw - 5rem) / 2), calc(100vw - 2rem)"
+    : "(min-width: 1280px) 395px, (min-width: 1024px) calc((100vw - 5rem) / 3), (min-width: 672px) calc((100vw - 4rem) / 2), calc(100vw - 2rem)";
   const displayBadge = product.available ? product.badge : "Currently Unavailable";
-  const supportsEggless = product.category !== "signature-desserts";
+  const supportsEggless = categoryFor(product)?.showEggless === true;
   const selectedVariant = product.variants?.[0];
   const displayPrice = selectedVariant?.price ?? product.price;
   const displaySize = selectedVariant?.size ?? product.size;
   const labels = [
     ...(product.containsAlcohol ? ["Contains alcohol"] : []),
     ...product.dietaryLabels
-  ];
+  ].filter(label => label !== displayBadge);
+  const sizeChoice = product.category === "cupcake-collection" || isChristmas;
   const message = productEnquiryMessage(product, selectedVariant);
   const variantControls = product.variants?.length
-    ? `<fieldset class="product-variants"><legend>${product.category === "cupcake-collection" ? "Choose a size" : "Choose an option"}</legend><div class="variant-options">${product.variants.map((variant, index) => `
+    ? `<fieldset class="product-variants"><legend>${sizeChoice ? "Choose a size" : "Choose an option"}</legend><div class="variant-options">${product.variants.map((variant, index) => `
         <label class="variant-choice">
           <input type="radio" name="variant-${product.id}" value="${variant.id}" data-product-variant="${product.id}" ${index === 0 ? "checked" : ""}>
           <span>${variant.label}</span>
@@ -456,26 +523,39 @@ function productCard(product, featured = false) {
       <div class="product-image">
         ${displayBadge ? `<span class="badge" data-badge="${displayBadge}">${displayBadge}</span>` : ""}
         <picture>
-          <source type="image/webp" srcset="${productImageSrcset(product.image)}" sizes="(min-width: 1280px) 395px, (min-width: 1024px) calc((100vw - 5rem) / 3), (min-width: 672px) calc((100vw - 4rem) / 2), calc(100vw - 2rem)">
+          <source type="image/webp" srcset="${productImageSrcset(product.image)}" sizes="${imageSizes}">
           <img src="${product.image}?v=${PRODUCT_IMAGE_VERSION}" data-fallback="${FALLBACK_IMAGE}" alt="${product.imageAlt}" width="800" height="800" loading="lazy" decoding="async">
         </picture>
       </div>
-      <div class="product-body">
-        <h4 class="product-title">${product.name}</h4>
+      <div class="product-body${isChristmas ? " hamper-body" : ""}">
+        <${titleTag} class="product-title">${product.name}</${titleTag}>
         <p class="product-description">${product.description}</p>
         ${variantControls}
         ${supportsEggless ? `<div class="dietary-availability" aria-label="Eggless"><span><i class="dietary-symbol eggless" aria-hidden="true"></i>Eggless</span></div>` : ""}
+        ${product.showAllergenNote ? `<p class="product-allergen">${product.allergenNote}</p>` : ""}
         <div class="product-meta"><span class="product-size" data-product-size>${displaySize}</span><strong class="product-price" data-product-price aria-live="polite" aria-atomic="true">${formatPrice(displayPrice)}</strong></div>
-        <div class="product-labels">${labels.map(label => `<span class="${label === "Contains alcohol" ? "alcohol" : ""}">${label}</span>`).join("")}</div>
+        ${labels.length ? `<div class="product-labels">${labels.map(label => `<span class="${label === "Contains alcohol" ? "alcohol" : ""}">${label}</span>`).join("")}</div>` : ""}
         <a class="button product-action" data-product-enquiry href="${whatsappUrl(message)}" ${isWhatsAppConfigured() ? 'target="_blank" rel="noopener noreferrer"' : ""} ${product.available ? "" : 'aria-disabled="true" tabindex="-1"'} aria-label="Enquire on WhatsApp about ${product.name}, ${displaySize}, ${formatPrice(displayPrice)}">${product.available ? "Enquire on WhatsApp" : "Currently Unavailable"}</a>
       </div>
     </article>`;
 }
 
 function productEnquiryMessage(product, variant) {
+  if (product.enquiry) {
+    return [
+      "Hi Bhoomika! I'd love to enquire about your Christmas Cake.",
+      "",
+      `Product: ${product.enquiry.product}`,
+      `Variant: ${product.enquiry.variant}`,
+      `Size: ${variant?.size ?? product.size}`,
+      `Price: ${formatPrice(variant?.price ?? product.price)}`,
+      "",
+      "Could you please confirm availability and delivery details? Thank you!"
+    ].join("\n");
+  }
   const option = variant ? ` (${variant.label.toLowerCase()})` : "";
   const size = variant?.size ?? product.size;
-  const supportsEggless = product.category !== "signature-desserts";
+  const supportsEggless = categoryFor(product)?.showEggless === true;
   return `Hello Bhoomika, I would like to enquire about the ${product.name}${option}, ${size}, priced at ${formatPrice(variant?.price ?? product.price)}.${supportsEggless ? " Please confirm this is eggless." : ""}`;
 }
 
@@ -488,7 +568,6 @@ function renderMenu() {
       <div class="product-grid">${items.map(product => productCard(product)).join("")}</div>
     </section>`;
   }).join("");
-  installImageFallbacks();
 }
 
 function setupDiwaliSeason() {
@@ -540,7 +619,8 @@ function setupProductVariants() {
       price.textContent = formatPrice(variant.price);
       size.textContent = variant.size ?? product.size;
       enquiry.href = whatsappUrl(message);
-      enquiry.setAttribute("aria-label", `Enquire on WhatsApp about ${product.name}, ${variant.label}, ${variant.size ?? product.size}, ${formatPrice(variant.price)}`);
+      const optionLabel = variant.label === (variant.size ?? product.size) ? "" : `${variant.label}, `;
+      enquiry.setAttribute("aria-label", `Enquire on WhatsApp about ${product.name}, ${optionLabel}${variant.size ?? product.size}, ${formatPrice(variant.price)}`);
       if (variant.image) {
         const image = card.querySelector(".product-image img");
         card.querySelector(".product-image source").srcset = productImageSrcset(variant.image);
@@ -568,20 +648,41 @@ function setupNavigation() {
   }));
 }
 
+function prefersReducedMotion() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function scrollToSection(target) {
+  const headerHeight = document.querySelector("[data-header]").offsetHeight;
+  const categoryNav = document.querySelector("[data-category-nav]");
+  const needsCategoryOffset = target.id === "menu" || target.matches(".menu-category, .christmas-collection, .diwali-hampers");
+  const offset = headerHeight + (needsCategoryOffset ? categoryNav.offsetHeight : 0) + 16;
+  const top = target.getBoundingClientRect().top + window.scrollY - offset;
+  window.scrollTo({ top: Math.max(0, top), behavior: prefersReducedMotion() ? "instant" : "smooth" });
+  history.replaceState(null, "", `#${target.id}`);
+}
+
 function setupAnchorScrolling() {
   document.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener("click", event => {
     const target = document.querySelector(link.getAttribute("href"));
-    if (!target) return;
+    if (!target || target.hidden) return;
     event.preventDefault();
-    const headerHeight = document.querySelector("[data-header]").offsetHeight;
-    const categoryNav = document.querySelector("[data-category-nav]");
-    const needsCategoryOffset = target.id === "menu" || target.id === "diwali-hampers" || target.classList.contains("menu-category");
-    const offset = headerHeight + (needsCategoryOffset ? categoryNav.offsetHeight : 0) + 16;
-    const top = target.getBoundingClientRect().top + window.scrollY - offset;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.scrollTo({ top: Math.max(0, top), behavior: reducedMotion ? "instant" : "smooth" });
-    history.replaceState(null, "", `#${target.id}`);
+    scrollToSection(target);
+    if (target.id === "christmas-collection") target.querySelector("h2").focus({ preventScroll: true });
   }));
+}
+
+function setupChristmasCampaign() {
+  document.querySelectorAll("[data-christmas-collection]").forEach(element => {
+    element.hidden = !CHRISTMAS_CAMPAIGN.enabled;
+  });
+  const showAnnouncement = CHRISTMAS_CAMPAIGN.enabled && CHRISTMAS_CAMPAIGN.showAnnouncement;
+  document.querySelector("[data-christmas-announcement]").hidden = !showAnnouncement;
+  if (showAnnouncement) document.querySelector("[data-diwali-banner]").hidden = true;
+  if (CHRISTMAS_CAMPAIGN.enabled) {
+    const cakes = products.filter(product => product.category === "christmas-collection").sort((a, b) => a.sortOrder - b.sortOrder);
+    document.querySelector("[data-christmas-grid]").innerHTML = cakes.map(product => productCard(product)).join("");
+  }
 }
 
 function setupCategoryTracking() {
@@ -592,7 +693,7 @@ function setupCategoryTracking() {
     if (!visible) return;
     links.forEach(link => link.setAttribute("aria-current", String(link.getAttribute("href") === `#${visible.target.id}`)));
   }, { rootMargin: "-35% 0px -55%", threshold: [0, .15, .5] });
-  document.querySelectorAll(".menu-category, #diwali-hampers:not([hidden])").forEach(section => observer.observe(section));
+  document.querySelectorAll(".menu-category, #christmas-collection:not([hidden]), #diwali-hampers:not([hidden])").forEach(section => observer.observe(section));
 }
 
 function setupActions() {
@@ -612,13 +713,16 @@ function setupActions() {
 
 function validateCatalog() {
   const ids = new Set(products.map(product => product.id));
-  if (products.length !== 12 || ids.size !== products.length) console.error("Product catalog validation failed.");
+  const coreProducts = products.filter(product => product.category !== "christmas-collection");
+  if (coreProducts.length !== 12 || ids.size !== products.length) console.error("Product catalog validation failed.");
 }
 
 document.addEventListener("DOMContentLoaded", () => {
   validateCatalog();
   renderMenu();
   setupDiwaliSeason();
+  setupChristmasCampaign();
+  installImageFallbacks();
   renderTestimonials();
   setupTicker();
   setupWhatsAppHierarchy();
